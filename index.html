@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escape Velocity — AIR-25 OS</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .badge { background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-size: 1.8rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+    h2 { font-size: 1rem; margin-bottom: 12px; color: var(--text); }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .row:last-child { border-bottom: none; }
+    .bar-bg { width: 100%; height: 6px; background: #1e293b; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+    .ig-card { background: linear-gradient(145deg, #0f172a, #1e293b); border: 1px solid #334155; border-radius: 16px; padding: 20px; text-align: left; }
+    .check { color: var(--green); font-weight: 600; }
+    .pending { color: var(--amber); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Escape Velocity — AIR-25 OS</h1>
+      <p style="color: var(--muted); font-size: 0.9rem;">INI-CET July 2027 (May 22) &amp; NEET-PG 2027 Execution Tracker</p>
+    </div>
+    <span class="badge" id="countdown">Calculating...</span>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <div class="kpi-label">Days to INI-CET</div>
+      <div class="kpi-val" id="days-left">--</div>
+      <div class="kpi-sub">Exam: May 22, 2027</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Grand Tests Logged</div>
+      <div class="kpi-val" id="gt-count">0 / 92</div>
+      <div class="kpi-sub" id="gt-avg">Avg: -- / 200</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Plateau Detector</div>
+      <div class="kpi-val" id="plateau-status" style="font-size: 1.2rem; color: var(--green);">ON TRACK</div>
+      <div class="kpi-sub">3-GT moving avg monitor</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Today's Blocks</div>
+      <div class="kpi-val" id="blocks-done">0 / 3</div>
+      <div class="kpi-sub">IG Accountability: @anupamstorm_</div>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <h2>19-Subject Rotation Progress</h2>
+      <div id="subjects-list"></div>
+    </div>
+    <div class="card ig-card">
+      <h2>9:16 IG Story Daily Card</h2>
+      <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 12px;">Screenshot this block at 21:45 for #AIR25Challenge</p>
+      <div id="ig-checklist"></div>
+    </div>
+  </section>
+
+  <script>
+    async function init() {
+      const res = await fetch('./data.json');
+      const data = await res.json();
+
+      const target = new Date(data.targetExam.date);
+      const now = new Date();
+      const diffDays = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('days-left').textContent = diffDays;
+      document.getElementById('countdown').textContent = `DAY ${163 - diffDays} OF 162 • TARGET AIR 25`;
+
+      const completedGts = data.gts.filter(g => g.corrects !== null);
+      document.getElementById('gt-count').textContent = `${completedGts.length} / ${data.targetExam.targetGts}`;
+      if (completedGts.length > 0) {
+        const avg = (completedGts.reduce((s, g) => s + g.corrects, 0) / completedGts.length).toFixed(1);
+        document.getElementById('gt-avg').textContent = `Avg: ${avg} / 200`;
+      }
+
+      const doneCount = data.dailyBlocks.filter(b => b.done).length;
+      document.getElementById('blocks-done').textContent = `${doneCount} / ${data.dailyBlocks.length}`;
+
+      const subjEl = document.getElementById('subjects-list');
+      subjEl.innerHTML = data.subjects.map(s => `
+        <div style="margin-bottom: 10px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+            <span><strong>${s.name}</strong> <span style="color:var(--muted)">(${s.window})</span></span>
+            <span>${s.progress}%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${s.progress}%"></div></div>
+        </div>
+      `).join('');
+
+      const igEl = document.getElementById('ig-checklist');
+      igEl.innerHTML = data.dailyBlocks.map(b => `
+        <div class="row">
+          <div>
+            <div>${b.label}</div>
+            <div style="font-size:0.75rem; color:var(--muted)">${b.time}</div>
+          </div>
+          <span class="${b.done ? 'check' : 'pending'}">${b.done ? 'DONE' : 'PENDING'}</span>
+        </div>
+      `).join('');
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "targetExam": {
+    "name": "INI-CET July 2027",
+    "date": "2027-05-22T09:00:00+05:30",
+    "targetRank": 25,
+    "targetGts": 92
+  },
+  "baseline": {
+    "currentGtAvg": null,
+    "gtsTaken": 0,
+    "weakSubjects": ["TBD", "TBD", "TBD"]
+  },
+  "dailyBlocks": [
+    { "id": "1AB", "label": "Block 1A+1B: Concept & Topic PYQs", "time": "07:30–12:45", "done": false },
+    { "id": "23", "label": "Block 2+3: Clinical Links & MCQ Sprint", "time": "14:00–19:30", "done": false },
+    { "id": "4", "label": "Block 4: Volatile Facts & LRR", "time": "20:30–21:45", "done": false }
+  ],
+  "gts": [
+    {
+      "gt": 1,
+      "date": "2026-12-13",
+      "platform": "Marrow",
+      "corrects": null,
+      "incorrects": null,
+      "reverseOrder": true,
+      "errors": { "concept": 0, "silly": 0, "guess": 0, "time": 0, "misread": 0 },
+      "note": "Scheduled Sunday 08:00–13:00"
+    }
+  ],
+  "subjects": [
+    { "name": "Pharmacology (MVP)", "phase": 1, "window": "Dec 11 – Dec 24", "progress": 5 },
+    { "name": "General Pathology", "phase": 1, "window": "Dec 11 – Dec 24", "progress": 5 },
+    { "name": "Systemic Pathology", "phase": 1, "window": "Dec 25 – Jan 7", "progress": 0 },
+    { "name": "Microbiology", "phase": 1, "window": "Dec 25 – Jan 21", "progress": 0 },
+    { "name": "Anatomy", "phase": 1, "window": "Jan 22 – Feb 4", "progress": 0 },
+    { "name": "Physiology", "phase": 1, "window": "Jan 22 – Feb 4", "progress": 0 },
+    { "name": "Biochemistry", "phase": 1, "window": "Feb 5 – Feb 20", "progress": 0 },
+    { "name": "Medicine & Pediatrics", "phase": 2, "window": "Feb 21 – Mar 6", "progress": 0 },
+    { "name": "Surgery & OBG", "phase": 2, "window": "Mar 7 – Mar 20", "progress": 0 },
+    { "name": "PSM & FMT", "phase": 2, "window": "Mar 21 – Mar 27", "progress": 0 },
+    { "name": "Short Subjects (Ophthal/ENT/Ortho/Derm/Psych/Anesth/Radio)", "phase": 2, "window": "Mar 28 – Apr 6", "progress": 0 }
+  ]
+}
